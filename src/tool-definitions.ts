@@ -14,6 +14,14 @@ export const toolDefinitions = [
           description: 'Number of messages to fetch (default: 50, max: 100)',
           default: 50,
         },
+        before: {
+          type: 'string',
+          description: 'Optional: Fetch messages before this message ID (for pagination)',
+        },
+        after: {
+          type: 'string',
+          description: 'Optional: Fetch messages after this message ID (for pagination)',
+        },
       },
       required: ['channelId'],
     },
@@ -106,6 +114,30 @@ export const toolDefinitions = [
         },
       },
       required: ['guildId'],
+    },
+  },
+  {
+    name: 'list_forum_threads',
+    description: 'List active and archived threads in a Discord forum channel',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        channelId: {
+          type: 'string',
+          description: 'The Discord forum channel ID',
+        },
+        includeArchived: {
+          type: 'boolean',
+          description: 'Include archived threads (default: true)',
+          default: true,
+        },
+        limit: {
+          type: 'number',
+          description: 'Number of archived threads to fetch (default: 50)',
+          default: 50,
+        },
+      },
+      required: ['channelId'],
     },
   },
   {

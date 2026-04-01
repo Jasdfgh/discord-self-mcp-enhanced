@@ -2,6 +2,17 @@ import type { Client } from 'discord.js-selfbot-v13'
 
 export interface DiscordClient extends Client {}
 
+export interface ReactionData {
+  emoji: string
+  count: number
+}
+
+export interface MessageRefData {
+  messageId: string | null
+  channelId: string | null
+  guildId: string | null
+}
+
 export interface MessageData {
   id: string
   author: {
@@ -16,6 +27,8 @@ export interface MessageData {
   embeds: EmbedData[]
   channelId?: string
   channelName?: string
+  reactions?: ReactionData[]
+  reference?: MessageRefData
 }
 
 export interface AttachmentData {
@@ -103,6 +116,8 @@ export interface MCPToolResponse {
 export interface ReadChannelArgs {
   channelId: string
   limit?: number
+  before?: string
+  after?: string
 }
 
 export interface SearchMessagesArgs {
@@ -118,6 +133,25 @@ export interface SendMessageArgs {
   channelId: string
   content: string
   replyToMessageId?: string
+}
+
+export interface ListForumThreadsArgs {
+  channelId: string
+  includeArchived?: boolean
+  limit?: number
+}
+
+export interface ThreadData {
+  id: string
+  name: string
+  archived: boolean
+  locked: boolean
+  messageCount: number
+  memberCount?: number
+  createdTimestamp: number
+  archiveTimestamp?: number
+  parentId: string
+  ownerId?: string
 }
 
 export interface ListChannelsArgs {

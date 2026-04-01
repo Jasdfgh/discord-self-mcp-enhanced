@@ -15,7 +15,7 @@ export async function readChannel(
   client: DiscordClient,
   args: ReadChannelArgs,
 ) {
-  const { channelId, limit = 50 } = args
+  const { channelId, limit = 50, before, after } = args
   const maxLimit = Math.min(limit, 100)
 
   try {
@@ -26,7 +26,10 @@ export async function readChannel(
     }
 
     const textChannel = channel as TextChannel
-    const messages = await textChannel.messages.fetch({ limit: maxLimit })
+    const fetchOptions: FetchMessagesOptions = { limit: maxLimit }
+    if (before) fetchOptions.before = before
+    if (after) fetchOptions.after = after
+    const messages = await textChannel.messages.fetch(fetchOptions)
 
     const messageData: MessageData[] = Array.from(messages.values())
       .map((msg: Message) => ({
@@ -50,6 +53,19 @@ export async function readChannel(
           url: embed.url || undefined,
           fields: embed.fields || [],
         })),
+        reactions: msg.reactions?.cache.size > 0
+          ? Array.from(msg.reactions.cache.values()).map(r => ({
+              emoji: r.emoji.name || r.emoji.id || '?',
+              count: r.count || 0,
+            }))
+          : undefined,
+        reference: msg.reference
+          ? {
+              messageId: msg.reference.messageId || null,
+              channelId: msg.reference.channelId || null,
+              guildId: msg.reference.guildId || null,
+            }
+          : undefined,
       }))
       .reverse()
 
@@ -122,6 +138,19 @@ export async function searchMessages(
           url: embed.url || undefined,
           fields: embed.fields || [],
         })),
+        reactions: msg.reactions?.cache.size > 0
+          ? Array.from(msg.reactions.cache.values()).map(r => ({
+              emoji: r.emoji.name || r.emoji.id || '?',
+              count: r.count || 0,
+            }))
+          : undefined,
+        reference: msg.reference
+          ? {
+              messageId: msg.reference.messageId || null,
+              channelId: msg.reference.channelId || null,
+              guildId: msg.reference.guildId || null,
+            }
+          : undefined,
       }))
       .reverse()
 

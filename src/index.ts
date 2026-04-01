@@ -11,13 +11,14 @@ import { Client } from 'discord.js-selfbot-v13'
 
 import { toolDefinitions } from './tool-definitions.js'
 import { readChannel, searchMessages, sendMessage } from './message-handlers.js'
-import { listChannels, listGuilds } from './guild-handlers.js'
+import { listChannels, listGuilds, listForumThreads } from './guild-handlers.js'
 import { getUserInfo, listGuildMembers } from './user-handlers.js'
 import type {
   ReadChannelArgs,
   SearchMessagesArgs,
   SendMessageArgs,
   ListChannelsArgs,
+  ListForumThreadsArgs,
   ListGuildMembersArgs,
   MCPResponse,
 } from './types.js'
@@ -153,6 +154,13 @@ class DiscordMCPServer {
           return await listChannels(
             this.client,
             validateAndCastArgs<ListChannelsArgs>(request.params.arguments, []),
+          )
+        case 'list_forum_threads':
+          return await listForumThreads(
+            this.client,
+            validateAndCastArgs<ListForumThreadsArgs>(request.params.arguments, [
+              'channelId',
+            ]),
           )
         case 'list_guilds':
           return await listGuilds(this.client)
